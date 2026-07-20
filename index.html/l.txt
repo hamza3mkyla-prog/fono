@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fono Store | متجر فونو للموبايلات</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- الهيدر والناف بار -->
+    <header>
+        <div class="logo">Fono 📱</div>
+        <nav>
+            <a href="#products">المنتجات</a>
+            <button id="theme-toggle" class="btn-icon">🌙</button>
+            <button id="cart-btn" class="btn-icon">🛒 (<span id="cart-count">0</span>)</button>
+            <button id="admin-btn" class="btn-admin">لوحة التحكم</button>
+        </nav>
+    </header>
+
+    <!-- المعرض الرئيسي للمنتجات -->
+    <main id="products" class="products-container">
+        <!-- المنتجات هتظهر هنا تلقائياً بالـ JavaScript -->
+    </main>
+
+    <!-- نافذة عربة التسوق (Popup) -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="close-cart">&times;</span>
+            <h2>عربة التسوق 🛒</h2>
+            <div id="cart-items"></div>
+            <div class="cart-total">إجمالي الحساب: <span id="cart-total-price">0</span> جنيه</div>
+            <button class="btn-checkout" onclick="alert('تم إرسال طلبك بنجاح!')">تأكيد الشراء</button>
+        </div>
+    </div>
+
+    <!-- نافذة لوحة تحكم المشرف (Admin) -->
+    <div id="admin-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="close-admin">&times;</span>
+            <h2>لوحة تحكم Fono 🛠️</h2>
+            <form id="add-product-form">
+                <input type="text" id="prod-name" placeholder="اسم المنتج أو الموبايل" required>
+                <input type="number" id="prod-price" placeholder="السعر بالجنيه" required>
+                <input type="url" id="prod-img" placeholder="رابط صورة المنتج" required>
+                <button type="submit" class="btn-add">إضافة المنتج للمتجر</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

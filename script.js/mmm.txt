@@ -1,0 +1,88 @@
+// بيانات المنتجات الافتراضية لمحل Fono
+let products = [
+    { id: 1, name: "iPhone 15 Pro", price: 65000, img: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?q=80&w=400" },
+    { id: 2, name: "Samsung Galaxy S24 Ultra", price: 58000, img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?q=80&w=400" }
+];
+
+let cart = [];
+
+// عرض المنتجات في الصفحة
+function renderProducts() {
+    const container = document.getElementById('products');
+    container.innerHTML = "";
+    products.forEach(product => {
+        container.innerHTML += `
+            <div class="product-card">
+                <img src="${product.img}" alt="${product.name}">
+                <h3>${product.name}</h3>
+                <div class="price">${product.price} جنيه</div>
+                <button class="btn-buy" onclick="addToCart(${product.id})">إضافة للعربة 🛒</button>
+            </div>
+        `;
+    });
+}
+
+// تشغيل وضع الدارك مود
+const themeToggle = document.getElementById('theme-toggle');
+themeToggle.addEventListener('click', () => {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    if (currentTheme === 'dark') {
+        document.documentElement.removeAttribute('data-theme');
+        themeToggle.textContent = '🌙';
+    } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        themeToggle.textContent = '☀️';
+    }
+});
+
+// فتح وقفل النوافذ (العربة ولوحة التحكم)
+const cartModal = document.getElementById('cart-modal');
+const adminModal = document.getElementById('admin-modal');
+
+document.getElementById('cart-btn').addEventListener('click', () => cartModal.style.display = 'flex');
+document.getElementById('close-cart').addEventListener('click', () => cartModal.style.display = 'none');
+document.getElementById('admin-btn').addEventListener('click', () => adminModal.style.display = 'flex');
+document.getElementById('close-admin').addEventListener('click', () => adminModal.style.display = 'none');
+
+// إضافة منتج للعربة
+window.addToCart = function(id) {
+    const product = products.find(p => p.id === id);
+    cart.push(product);
+    updateCart();
+};
+
+function updateCart() {
+    document.getElementById('cart-count').textContent = cart.length;
+    const cartItems = document.getElementById('cart-items');
+    cartItems.innerHTML = "";
+    let total = 0;
+    
+    cart.forEach(item => {
+        total += item.price;
+        cartItems.innerHTML += `<p>• ${item.name} - ${item.price} جنيه</p>`;
+    });
+    document.getElementById('cart-total-price').textContent = total;
+}
+
+// إضافة منتج جديد من لوحة التحكم
+document.getElementById('add-product-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('prod-name').value;
+    const price = Number(document.getElementById('prod-price').value);
+    const img = document.getElementById('prod-img').value;
+
+    const newProduct = {
+        id: products.length + 1,
+        name: name,
+        price: price,
+        img: img
+    };
+
+    products.push(newProduct);
+    renderProducts();
+    adminModal.style.display = 'none';
+    document.getElementById('add-product-form').reset();
+});
+
+// تشغيل المتجر فور تحميل الصفحة
+renderProducts();
